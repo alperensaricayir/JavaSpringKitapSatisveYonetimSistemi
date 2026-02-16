@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title != null ? title + ' - AlperenBooks' : 'Dashboard - AlperenBooks'}">Dashboard - AlperenBooks</title>
+    <link href="/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/lib/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+    <!-- Navbar -->
+    <header th:replace="~{layout :: navbar}"></header>
+
+    <div class="container mt-4">
+        <!-- Flash Messages -->
+        <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <span th:text="${successMessage}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        
+        <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <span th:text="${errorMessage}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- Page Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="display-6">
+                    <i class="bi bi-speedometer2"></i> Hoş Geldiniz, <span th:text="${kullanici.adSoyad}">Kullanıcı</span>!
+                </h1>
+                <p class="text-muted">Hesap bilgilerinizi ve sipariş geçmişinizi görüntüleyin</p>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card stats-card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-bag fa-2x mb-2"></i>
+                        <h4 th:text="${toplamSiparis}">0</h4>
+                        <p class="mb-0">Toplam Sipariş</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card stats-card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-clock fa-2x mb-2"></i>
+                        <h4 th:text="${aktifSiparis}">0</h4>
+                        <p class="mb-0">Aktif Sipariş</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card stats-card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-check-circle fa-2x mb-2"></i>
+                        <h4 th:text="${tamamlananSiparis}">0</h4>
+                        <p class="mb-0">Tamamlanan</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card dashboard-card stats-card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-heart fa-2x mb-2"></i>
+                        <h4 th:text="${favoriSayisi}">0</h4>
+                        <p class="mb-0">Favori Kitap</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card dashboard-card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-lightning"></i> Hızlı İşlemler
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 mb-2">
+                                <a href="/adres/liste" class="btn btn-outline-primary w-100">
+                                    <i class="bi bi-geo-alt"></i> Adreslerim
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <a href="/favoriler" class="btn btn-outline-success w-100">
+                                    <i class="bi bi-heart"></i> Favorilerim
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <a href="/kullanici/profil-duzenle" class="btn btn-outline-info w-100">
+                                    <i class="bi bi-person-gear"></i> Profil Düzenle
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <a href="/kitaplar" class="btn btn-outline-warning w-100">
+                                    <i class="bi bi-cart"></i> Alışverişe Devam
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card dashboard-card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="bi bi-clock-history"></i> Son Siparişler
+                        </h5>
+                        <a href="/siparisler" class="btn btn-sm btn-outline-primary">
+                            Tümünü Gör
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${siparisler != null and !siparisler.isEmpty()}">
+                            <div th:each="siparis : ${siparisler}" class="order-item p-3 bg-light rounded mb-3">
+                                <div class="row align-items-center">
+                                    <div class="col-md-2">
+                                        <strong th:text="'#' + ${siparis.id}">#123</strong>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <small class="text-muted">Tarih:</small><br>
+                                        <span th:text="${#temporals.format(siparis.siparisTarihi, 'dd.MM.yyyy')}">01.01.2025</span>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <small class="text-muted">Tutar:</small><br>
+                                        <strong th:text="${siparis.toplamTutar + ' ₺'}">0.00 ₺</strong>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <span class="badge" th:classappend="${siparis.durum == 'Onaylandı' ? 'bg-success' : 
+                                                                         siparis.durum == 'Hazırlanıyor' ? 'bg-warning' : 
+                                                                         siparis.durum == 'Kargoda' ? 'bg-info' : 
+                                                                         siparis.durum == 'Teslim Edildi' ? 'bg-primary' : 
+                                                                         siparis.durum == 'İptal Edildi' ? 'bg-danger' : 'bg-secondary'}" 
+                                              th:text="${siparis.durum}">Durum</span>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <a th:href="@{/siparisler/detay/{id}(id=${siparis.id})}" class="btn btn-sm btn-outline-primary">
+                                            Detay
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div th:if="${siparisler == null or siparisler.isEmpty()}" class="text-center py-4">
+                            <i class="bi bi-bag text-muted" style="font-size: 3rem;"></i>
+                            <p class="mt-3 text-muted">Henüz sipariş vermediniz.</p>
+                            <a href="/kitaplar" class="btn btn-primary">Alışverişe Başla</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+
+    <script src="/lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/site.js}"></script>
+</body>
+</html>

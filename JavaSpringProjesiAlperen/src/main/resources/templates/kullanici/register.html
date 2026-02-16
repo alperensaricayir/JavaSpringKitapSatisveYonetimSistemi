@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title != null ? title + ' - AlperenBooks' : 'Kullanıcı Kaydı - AlperenBooks'}">Kullanıcı Kaydı - AlperenBooks</title>
+    <link href="/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/lib/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+    <!-- Navbar -->
+    <header th:replace="~{layout :: navbar}"></header>
+
+    <!-- Main Content -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <!-- Error Message -->
+                <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <span th:text="${errorMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                
+                <!-- Success Message -->
+                <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                    <span th:text="${successMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-center mb-0">Kullanıcı Kaydı</h3>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/kullanici/register}" method="post" th:object="${registerRequest}">
+                            <div class="form-group mb-3">
+                                <label for="adSoyad" class="form-label">Ad Soyad</label>
+                                <input type="text" class="form-control" id="adSoyad" th:field="*{adSoyad}" 
+                                       placeholder="Ad ve soyadınızı girin" required>
+                                <div th:if="${#fields.hasErrors('adSoyad')}" class="text-danger">
+                                    <span th:errors="*{adSoyad}"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="email" class="form-label">E-posta</label>
+                                <input type="email" class="form-control" id="email" th:field="*{email}" 
+                                       placeholder="E-posta adresinizi girin" required>
+                                <div th:if="${#fields.hasErrors('email')}" class="text-danger">
+                                    <span th:errors="*{email}"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="sifre" class="form-label">Şifre</label>
+                                <input type="password" class="form-control" id="sifre" name="sifre" 
+                                       placeholder="Şifrenizi girin (en az 6 karakter)" required minlength="6">
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="sifreTekrar" class="form-label">Şifre Tekrar</label>
+                                <input type="password" class="form-control" id="sifreTekrar" name="sifreTekrar" 
+                                       placeholder="Şifrenizi tekrar girin" required>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-success">Kayıt Ol</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-footer text-center">
+                        <small>
+                            Zaten hesabınız var mı? <a th:href="@{/kullanici/login}">Giriş yapın</a>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+
+    <script src="/lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/site.js}"></script>
+    <script>
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const sifre = document.getElementById('sifre').value;
+            const sifreTekrar = document.getElementById('sifreTekrar').value;
+            
+            if (sifre !== sifreTekrar) {
+                e.preventDefault();
+                alert('Şifreler eşleşmiyor!');
+                return false;
+            }
+            
+            if (sifre.length < 6) {
+                e.preventDefault();
+                alert('Şifre en az 6 karakter olmalıdır!');
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>

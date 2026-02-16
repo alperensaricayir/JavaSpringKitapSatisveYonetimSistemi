@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title != null ? title + ' - AlperenBooks' : 'Adreslerim - AlperenBooks'}">Adreslerim - AlperenBooks</title>
+    <link href="/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/lib/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+    <style>
+        .address-card {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+        .address-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .default-badge {
+            background-color: var(--success-color);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <header th:replace="~{layout :: navbar}"></header>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1><i class="bi bi-geo-alt me-2"></i>Adreslerim</h1>
+                    <a href="/kullanici/adres-ekle" class="btn btn-primary">
+                        <i class="bi bi-plus-lg me-1"></i> Yeni Adres Ekle
+                    </a>
+                </div>
+
+                <!-- Flash Messages -->
+                <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle me-2"></i>
+                    <span th:text="${successMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+
+                <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <span th:text="${errorMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+
+                <!-- Adres Listesi -->
+                <div th:if="${#lists.isEmpty(adresler)}" class="text-center py-5">
+                    <i class="bi bi-geo-alt text-muted" style="font-size: 3rem;"></i>
+                    <h4 class="text-muted">Henüz kayıtlı adresiniz bulunmuyor</h4>
+                    <p class="text-muted">Sipariş verebilmek için en az bir adres eklemelisiniz.</p>
+                    <a href="/kullanici/adres-ekle" class="btn btn-primary">
+                        <i class="bi bi-plus-lg me-1"></i> İlk Adresimi Ekle
+                    </a>
+                </div>
+
+                <div th:if="${!#lists.isEmpty(adresler)}" class="row">
+                    <div th:each="adres : ${adresler}" class="col-md-6 col-lg-4 mb-4">
+                        <div class="card address-card h-100">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0" th:text="${adres.baslik}">Adres Başlığı</h6>
+                                <span th:if="${adres.varsayilan}" class="default-badge">
+                                    <i class="bi bi-star me-1"></i>Varsayılan
+                                </span>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text">
+                                    <strong th:text="${adres.adSoyad}">Ad Soyad</strong><br>
+                                    <span th:text="${adres.detayliAdres}">Detaylı Adres</span><br>
+                                    <span th:text="${adres.mahalle + ', ' + adres.ilce + '/' + adres.il}">Mahalle, İlçe/İl</span><br>
+                                    <span th:if="${adres.postaKodu != null and !adres.postaKodu.isEmpty()}" th:text="'Posta Kodu: ' + ${adres.postaKodu}">Posta Kodu</span><br>
+                                    <span th:text="'Tel: ' + ${adres.telefon}">Telefon</span>
+                                </p>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <div class="btn-group w-100" role="group">
+                                    <a th:href="@{'/kullanici/adres-duzenle/' + ${adres.id}}" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-pencil-square"></i> Düzenle
+                                    </a>
+                                    <button th:if="${!adres.varsayilan}" 
+                                            th:onclick="'setDefaultAddress(' + ${adres.id} + ')'" 
+                                            class="btn btn-outline-success btn-sm">
+                                        <i class="bi bi-star"></i> Varsayılan Yap
+                                    </button>
+                                    <button th:onclick="'deleteAddress(' + ${adres.id} + ')'" 
+                                            class="btn btn-outline-danger btn-sm">
+                                        <i class="bi bi-trash"></i> Sil
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Adresi Sil</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    Bu adresi silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                    <button type="button" class="btn btn-danger" id="confirmDelete">Sil</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+
+    <script src="/lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/site.js}"></script>
+    <script>
+        let deleteAddressId = null;
+
+        function deleteAddress(addressId) {
+            deleteAddressId = addressId;
+            const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            modal.show();
+        }
+
+        function setDefaultAddress(addressId) {
+            if (confirm('Bu adresi varsayılan adres olarak ayarlamak istediğinizden emin misiniz?')) {
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/kullanici/adres-varsayilan/' + addressId;
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+
+        document.getElementById('confirmDelete').addEventListener('click', function() {
+            if (deleteAddressId) {
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/kullanici/adres-sil/' + deleteAddressId;
+                document.body.appendChild(form);
+                form.submit();
+            }
+        });
+    </script>
+</body>
+</html>
