@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <main>
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2"><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+            <div class="btn-toolbar mb-2 mb-md-0">
+                <div class="btn-group me-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-download"></i> Rapor İndir
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    Toplam Kullanıcı
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800" th:text="${kullaniciCount}">0</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-users fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    Toplam Kitap
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800" th:text="${kitapCount}">0</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-book fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                    Toplam Kategori
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800" th:text="${kategoriCount}">0</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-tags fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-warning shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                    Toplam Sipariş
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800" th:text="${siparisCount}">0</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-shopping-cart fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="row">
+            <!-- Latest Users -->
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow">
+                    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                        <h6 class="m-0 font-weight-bold text-primary">Son Kayıt Olan Kullanıcılar</h6>
+                        <a th:href="@{/admin/kullanicilar}" class="btn btn-sm btn-primary">Tümünü Gör</a>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${latestKullanicilar != null and !latestKullanicilar.isEmpty()}">
+                            <div th:each="kullanici : ${latestKullanicilar}" class="d-flex align-items-center mb-3">
+                                <div class="avatar me-3">
+                                    <div class="avatar-initial bg-primary rounded-circle">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-0" th:text="${kullanici.adSoyad}">Kullanıcı Adı</h6>
+                                    <small class="text-muted" th:text="${kullanici.email}">email@example.com</small>
+                                </div>
+                                <small class="text-muted" th:text="${#temporals.format(kullanici.kayitTarihi, 'dd/MM/yyyy')}">01/01/2024</small>
+                            </div>
+                        </div>
+                        <div th:if="${latestKullanicilar == null or latestKullanicilar.isEmpty()}" class="text-center text-muted">
+                            <i class="fas fa-users fa-3x mb-3"></i>
+                            <p>Henüz kullanıcı bulunmuyor.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Latest Books -->
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow">
+                    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                        <h6 class="m-0 font-weight-bold text-success">Son Eklenen Kitaplar</h6>
+                        <a th:href="@{/admin/kitaplar}" class="btn btn-sm btn-success">Tümünü Gör</a>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${latestKitaplar != null and !latestKitaplar.isEmpty()}">
+                            <div th:each="kitap : ${latestKitaplar}" class="d-flex align-items-center mb-3">
+                                <div class="avatar me-3">
+                                    <div class="avatar-initial bg-success rounded-circle">
+                                        <i class="fas fa-book"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-0" th:text="${kitap.ad}">Kitap Adı</h6>
+                                    <small class="text-muted" th:text="${kitap.yazar}">Yazar Adı</small>
+                                </div>
+                                <small class="text-success font-weight-bold" th:text="${kitap.fiyat} + ' ₺'">0 ₺</small>
+                            </div>
+                        </div>
+                        <div th:if="${latestKitaplar == null or latestKitaplar.isEmpty()}" class="text-center text-muted">
+                            <i class="fas fa-book fa-3x mb-3"></i>
+                            <p>Henüz kitap bulunmuyor.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Latest Orders -->
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow">
+                    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                        <h6 class="m-0 font-weight-bold text-warning">Son Siparişler</h6>
+                        <a th:href="@{/admin/siparisler}" class="btn btn-sm btn-warning">Tümünü Gör</a>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${latestSiparisler != null and !latestSiparisler.isEmpty()}">
+                            <div th:each="siparis : ${latestSiparisler}" class="d-flex align-items-center mb-3">
+                                <div class="avatar me-3">
+                                    <div class="avatar-initial bg-warning rounded-circle">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-0" th:text="'Sipariş #' + ${siparis.id}">Sipariş #1</h6>
+                                    <small class="text-muted" th:text="${siparis.kullanici.adSoyad}">Müşteri Adı</small>
+                                </div>
+                                <div class="text-end">
+                                    <small class="text-warning font-weight-bold" th:text="${siparis.toplamTutar} + ' ₺'">0 ₺</small><br>
+                                    <small class="text-muted" th:text="${#temporals.format(siparis.siparisTarihi, 'dd/MM/yyyy')}">01/01/2024</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div th:if="${latestSiparisler == null or latestSiparisler.isEmpty()}" class="text-center text-muted">
+                            <i class="fas fa-shopping-cart fa-3x mb-3"></i>
+                            <p>Henüz sipariş bulunmuyor.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Hızlı İşlemler</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <a th:href="@{/admin/kullanicilar/yeni}" class="btn btn-primary btn-block">
+                                    <i class="fas fa-user-plus"></i> Yeni Kullanıcı
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a th:href="@{/admin/kategoriler/yeni}" class="btn btn-info btn-block">
+                                    <i class="fas fa-plus"></i> Yeni Kategori
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a th:href="@{/admin/kitaplar/yeni}" class="btn btn-success btn-block">
+                                    <i class="fas fa-book-medical"></i> Yeni Kitap
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <a th:href="@{/admin/siparisler}" class="btn btn-warning btn-block">
+                                    <i class="fas fa-list"></i> Siparişleri Görüntüle
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

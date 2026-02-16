@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title != null ? title + ' - AlperenBooks' : 'Profil Düzenle - AlperenBooks'}">Profil Düzenle - AlperenBooks</title>
+    <link href="/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/lib/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+    <!-- Navbar -->
+    <header th:replace="~{layout :: navbar}"></header>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <!-- Flash Messages -->
+                <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle me-2"></i>
+                    <span th:text="${successMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                
+                <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <span th:text="${errorMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            <i class="bi bi-person-gear me-2"></i>Profil Düzenle
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/kullanici/profil-duzenle}" method="post" th:object="${kullanici}">
+                            <div class="mb-3">
+                                <label for="adSoyad" class="form-label">
+                                    <i class="bi bi-person me-1"></i>Ad Soyad *
+                                </label>
+                                <input type="text" class="form-control" id="adSoyad" name="adSoyad" th:value="*{adSoyad}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">
+                                    <i class="bi bi-envelope me-1"></i>E-posta *
+                                </label>
+                                <input type="email" class="form-control" id="email" name="email" th:value="*{email}" required>
+                            </div>
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle me-1"></i>Kaydet
+                                </button>
+                                <a th:href="@{/kullanici/profil}" class="btn btn-secondary">
+                                    <i class="bi bi-x-circle me-1"></i>İptal
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+
+    <script src="/lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/site.js}"></script>
+</body>
+</html>

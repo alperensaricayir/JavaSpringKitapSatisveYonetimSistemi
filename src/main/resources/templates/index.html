@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ana Sayfa - AlperenBooks</title>
+    <link href="/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/lib/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+    <!-- Navbar -->
+    <header th:replace="~{layout :: navbar}"></header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Kitap Dünyasına Hoş Geldiniz</h1>
+                    <p class="lead mb-4">En kaliteli kitapları en uygun fiyatlarla bulabileceğiniz dijital kitap mağazası. Binlerce kitap arasından seçiminizi yapın.</p>
+                    <div class="d-flex gap-3">
+                        <a href="/kitaplar" class="btn btn-light btn-lg px-4">
+                            <i class="bi bi-book"></i> Kitapları Keşfet
+                        </a>
+                        <a href="/kategoriler" class="btn btn-outline-light btn-lg px-4">
+                            <i class="bi bi-grid-3x3-gap"></i> Kategoriler
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="/images/books/hero-books.jpg" alt="Kitaplar" class="img-fluid rounded-3 shadow-lg" style="max-height: 400px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campaign Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="campaign-card">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h2 class="mb-3">Yeni Çıkan Kitaplar %20 İndirimli!</h2>
+                        <p class="mb-4">Bu hafta yeni çıkan tüm kitaplarda %20 indirim fırsatını kaçırmayın. Sınırlı süre için geçerli.</p>
+                        <a href="/kitaplar?yeni=true" class="btn btn-light btn-lg">
+                            <i class="bi bi-tag"></i> İndirimli Kitaplar
+                        </a>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <i class="bi bi-gift display-1"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="display-5 fw-bold mb-3">Neden AlperenBooks?</h2>
+                    <p class="lead text-muted">Kitap severler için özel olarak tasarlanmış özelliklerimizle tanışın.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="bi bi-truck display-4 text-primary"></i>
+                            </div>
+                            <h4 class="card-title">Hızlı Teslimat</h4>
+                            <p class="card-text text-muted">Siparişleriniz 24 saat içinde kargoya verilir ve en kısa sürede elinize ulaşır.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="bi bi-shield-check display-4 text-success"></i>
+                            </div>
+                            <h4 class="card-title">Güvenli Alışveriş</h4>
+                            <p class="card-text text-muted">SSL sertifikası ile korunan güvenli ödeme sistemi ile güvenle alışveriş yapın.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="bi bi-arrow-return-left display-4 text-warning"></i>
+                            </div>
+                            <h4 class="card-title">Kolay İade</h4>
+                            <p class="card-text text-muted">14 gün içinde koşulsuz iade garantisi ile rahatça alışveriş yapın.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="display-5 fw-bold mb-3">Popüler Kategoriler</h2>
+                    <p class="lead text-muted">İlgi alanınıza göre kitapları keşfedin.</p>
+                </div>
+            </div>
+            <div class="category-grid">
+                <a href="/kategoriler/roman" class="category-item">
+                    <i class="bi bi-book display-4 mb-3"></i>
+                    <h5>Roman</h5>
+                    <p class="mb-0">Klasik ve modern romanlar</p>
+                </a>
+                <a href="/kategoriler/bilim-kurgu" class="category-item">
+                    <i class="bi bi-rocket display-4 mb-3"></i>
+                    <h5>Bilim Kurgu</h5>
+                    <p class="mb-0">Geleceğin hikayeleri</p>
+                </a>
+                <a href="/kategoriler/tarih" class="category-item">
+                    <i class="bi bi-clock-history display-4 mb-3"></i>
+                    <h5>Tarih</h5>
+                    <p class="mb-0">Geçmişin izleri</p>
+                </a>
+                <a href="/kategoriler/felsefe" class="category-item">
+                    <i class="bi bi-lightbulb display-4 mb-3"></i>
+                    <h5>Felsefe</h5>
+                    <p class="mb-0">Düşünce dünyası</p>
+                </a>
+                <a href="/kategoriler/bilim" class="category-item">
+                    <i class="bi bi-atom display-4 mb-3"></i>
+                    <h5>Bilim</h5>
+                    <p class="mb-0">Bilimsel araştırmalar</p>
+                </a>
+                <a href="/kategoriler/psikoloji" class="category-item">
+                    <i class="bi bi-brain display-4 mb-3"></i>
+                    <h5>Psikoloji</h5>
+                    <p class="mb-0">İnsan davranışları</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase -->
+    <section class="py-5">
+        <div class="container">
+            <div class="product-showcase">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h2 class="display-5 fw-bold mb-4">En Çok Satan Kitaplar</h2>
+                        <p class="lead mb-4">Okuyucularımızın en çok tercih ettiği kitapları keşfedin. Her hafta güncellenen liste ile güncel kalın.</p>
+                        <a href="/kitaplar?populer=true" class="btn btn-light btn-lg">
+                            <i class="bi bi-star"></i> Popüler Kitaplar
+                        </a>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <img src="/images/books/book1.jpg" alt="Kitap 1" class="img-fluid rounded shadow">
+                            </div>
+                            <div class="col-6">
+                                <img src="/images/books/book2.jpg" alt="Kitap 2" class="img-fluid rounded shadow">
+                            </div>
+                            <div class="col-6">
+                                <img src="/images/books/book3.jpg" alt="Kitap 3" class="img-fluid rounded shadow">
+                            </div>
+                            <div class="col-6">
+                                <img src="/images/books/book4.jpg" alt="Kitap 4" class="img-fluid rounded shadow">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <i class="bi bi-book display-4 mb-3"></i>
+                        <h3 class="fw-bold">10,000+</h3>
+                        <p class="mb-0">Kitap Çeşidi</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <i class="bi bi-people display-4 mb-3"></i>
+                        <h3 class="fw-bold">50,000+</h3>
+                        <p class="mb-0">Mutlu Müşteri</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <i class="bi bi-truck display-4 mb-3"></i>
+                        <h3 class="fw-bold">24 Saat</h3>
+                        <p class="mb-0">Hızlı Teslimat</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <i class="bi bi-star display-4 mb-3"></i>
+                        <h3 class="fw-bold">4.8/5</h3>
+                        <p class="mb-0">Müşteri Puanı</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="display-5 fw-bold mb-4">Güncel Kalın</h2>
+                    <p class="lead text-muted mb-4">Yeni kitaplar, indirimler ve özel fırsatlar için bültenimize abone olun.</p>
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="input-group input-group-lg">
+                                <input type="email" class="form-control" placeholder="E-posta adresiniz" aria-label="E-posta adresiniz">
+                                <button class="btn btn-primary" type="button">
+                                    <i class="bi bi-envelope"></i> Abone Ol
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+
+    <script src="/lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/site.js}"></script>
+</body>
+</html>

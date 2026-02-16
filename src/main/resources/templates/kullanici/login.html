@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title != null ? title + ' - AlperenBooks' : 'Kullanıcı Girişi - AlperenBooks'}">Kullanıcı Girişi - AlperenBooks</title>
+    <link href="/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/lib/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+    <!-- Navbar -->
+    <header th:replace="~{layout :: navbar}"></header>
+
+    <!-- Main Content -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <!-- Success Message -->
+                <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                    <span th:text="${successMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                
+                <!-- Error Message -->
+                <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <span th:text="${errorMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                
+                <!-- URL Error Parameter Message -->
+                <div th:if="${param.error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <span>E-posta veya şifre hatalı. Lütfen bilgilerinizi kontrol edip tekrar deneyin.</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-center mb-0">Kullanıcı Girişi</h3>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/kullanici/login}" method="post">
+                            <div class="form-group mb-3">
+                                <label for="username" class="form-label">E-posta</label>
+                                <input type="email" class="form-control" id="username" name="username" 
+                                       placeholder="E-posta adresinizi girin" required>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="password" class="form-label">Şifre</label>
+                                <input type="password" class="form-control" id="password" name="password" 
+                                       placeholder="Şifrenizi girin" required>
+                            </div>
+                            
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="remember-me" name="remember-me">
+                                <label class="form-check-label" for="remember-me">
+                                    Beni hatırla
+                                </label>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="bi bi-box-arrow-in-right me-2"></i>
+                                    Giriş Yap
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <!-- Admin girişi linki -->
+                        <div class="text-center mt-3">
+                            <small class="text-muted">
+                                Admin girişi için 
+                                <a th:href="@{/admin/login}" class="text-decoration-none">buraya tıklayın</a>
+                            </small>
+                        </div>
+                        
+                        <div class="text-center mt-3">
+                            <small class="text-muted">
+                                Hesabınız yok mu? 
+                                <a th:href="@{/kullanici/register}" class="text-decoration-none">Kayıt olun</a>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+
+    <script src="/lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/site.js}"></script>
+</body>
+</html>

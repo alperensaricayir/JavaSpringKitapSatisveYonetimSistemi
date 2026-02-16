@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title != null ? title + ' - AlperenBooks' : 'Adres Düzenle - AlperenBooks'}">Adres Düzenle - AlperenBooks</title>
+    <link href="/lib/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/lib/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+    <!-- Navbar -->
+    <header th:replace="~{layout :: navbar}"></header>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="mb-0">
+                            <i class="bi bi-pencil-square me-2"></i>Adres Düzenle
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <!-- Flash Messages -->
+                        <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="bi bi-check-circle me-2"></i>
+                            <span th:text="${successMessage}"></span>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+
+                        <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            <span th:text="${errorMessage}"></span>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+
+                        <form th:action="@{'/kullanici/adres-duzenle/' + ${adres.id}}" method="post" th:object="${adres}">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="baslik" class="form-label">
+                                        <i class="bi bi-tag me-1"></i>Adres Başlığı *
+                                    </label>
+                                    <input type="text" class="form-control" id="baslik" name="baslik" 
+                                           th:value="*{baslik}" placeholder="Ev, İş, Diğer..." required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="adSoyad" class="form-label">
+                                        <i class="bi bi-person me-1"></i>Ad Soyad *
+                                    </label>
+                                    <input type="text" class="form-control" id="adSoyad" name="adSoyad" 
+                                           th:value="*{adSoyad}" placeholder="Alıcının adı soyadı" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="il" class="form-label">
+                                        <i class="bi bi-geo me-1"></i>İl *
+                                    </label>
+                                    <select class="form-select" id="il" name="il" required>
+                                        <option value="">İl Seçiniz</option>
+                                        <option value="İstanbul" th:selected="*{il == 'İstanbul'}">İstanbul</option>
+                                        <option value="Ankara" th:selected="*{il == 'Ankara'}">Ankara</option>
+                                        <option value="İzmir" th:selected="*{il == 'İzmir'}">İzmir</option>
+                                        <option value="Bursa" th:selected="*{il == 'Bursa'}">Bursa</option>
+                                        <option value="Antalya" th:selected="*{il == 'Antalya'}">Antalya</option>
+                                        <option value="Adana" th:selected="*{il == 'Adana'}">Adana</option>
+                                        <option value="Konya" th:selected="*{il == 'Konya'}">Konya</option>
+                                        <option value="Gaziantep" th:selected="*{il == 'Gaziantep'}">Gaziantep</option>
+                                        <option value="Kayseri" th:selected="*{il == 'Kayseri'}">Kayseri</option>
+                                        <option value="Mersin" th:selected="*{il == 'Mersin'}">Mersin</option>
+                                        <option value="Eskişehir" th:selected="*{il == 'Eskişehir'}">Eskişehir</option>
+                                        <option value="Diyarbakır" th:selected="*{il == 'Diyarbakır'}">Diyarbakır</option>
+                                        <option value="Samsun" th:selected="*{il == 'Samsun'}">Samsun</option>
+                                        <option value="Denizli" th:selected="*{il == 'Denizli'}">Denizli</option>
+                                        <option value="Şanlıurfa" th:selected="*{il == 'Şanlıurfa'}">Şanlıurfa</option>
+                                        <option value="Adapazarı" th:selected="*{il == 'Adapazarı'}">Adapazarı</option>
+                                        <option value="Malatya" th:selected="*{il == 'Malatya'}">Malatya</option>
+                                        <option value="Kahramanmaraş" th:selected="*{il == 'Kahramanmaraş'}">Kahramanmaraş</option>
+                                        <option value="Erzurum" th:selected="*{il == 'Erzurum'}">Erzurum</option>
+                                        <option value="Van" th:selected="*{il == 'Van'}">Van</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="ilce" class="form-label">
+                                        <i class="bi bi-geo-alt-fill me-1"></i>İlçe *
+                                    </label>
+                                    <input type="text" class="form-control" id="ilce" name="ilce" 
+                                           th:value="*{ilce}" placeholder="İlçe adı" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="mahalle" class="form-label">
+                                    <i class="bi bi-house me-1"></i>Mahalle *
+                                </label>
+                                <input type="text" class="form-control" id="mahalle" name="mahalle" 
+                                       th:value="*{mahalle}" placeholder="Mahalle adı" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="detayliAdres" class="form-label">
+                                    <i class="bi bi-card-text me-1"></i>Detaylı Adres *
+                                </label>
+                                <textarea class="form-control" id="detayliAdres" name="detayliAdres" rows="3" 
+                                          th:text="*{detayliAdres}" placeholder="Sokak, cadde, bina no, daire no vb." required></textarea>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="postaKodu" class="form-label">
+                                        <i class="bi bi-mailbox me-1"></i>Posta Kodu
+                                    </label>
+                                    <input type="text" class="form-control" id="postaKodu" name="postaKodu" 
+                                           th:value="*{postaKodu}" placeholder="34000" maxlength="5">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="telefon" class="form-label">
+                                        <i class="bi bi-telephone me-1"></i>Telefon *
+                                    </label>
+                                    <input type="tel" class="form-control" id="telefon" name="telefon" 
+                                           th:value="*{telefon}" placeholder="0555 123 45 67" required>
+                                </div>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="varsayilan" name="varsayilan" 
+                                       th:checked="*{varsayilan}">
+                                <label class="form-check-label" for="varsayilan">
+                                    <i class="bi bi-star me-1"></i>Bu adresi varsayılan adres olarak ayarla
+                                </label>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="/kullanici/adresler" class="btn btn-secondary me-md-2">
+                                    <i class="bi bi-arrow-left me-1"></i>Geri
+                                </a>
+                                <button type="submit" class="btn btn-warning">
+                                    <i class="bi bi-save me-1"></i>Değişiklikleri Kaydet
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer th:replace="~{layout :: footer}"></footer>
+
+    <script src="/lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/site.js}"></script>
+    <script>
+        // Telefon formatı
+        document.getElementById('telefon').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value.length <= 4) {
+                    value = value;
+                } else if (value.length <= 7) {
+                    value = value.substring(0, 4) + ' ' + value.substring(4);
+                } else if (value.length <= 9) {
+                    value = value.substring(0, 4) + ' ' + value.substring(4, 7) + ' ' + value.substring(7);
+                } else {
+                    value = value.substring(0, 4) + ' ' + value.substring(4, 7) + ' ' + value.substring(7, 9) + ' ' + value.substring(9, 11);
+                }
+            }
+            e.target.value = value;
+        });
+
+        // Posta kodu sadece rakam
+        document.getElementById('postaKodu').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/[^0-9]/g, '');
+        });
+    </script>
+</body>
+</html>
